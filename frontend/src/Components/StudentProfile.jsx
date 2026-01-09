@@ -30,11 +30,11 @@ export default function StudentProfile() {
     location: "San Francisco, CA",
     joinedDate: "January 2024",
     bio: "Passionate learner exploring new technologies and building awesome projects.",
-    coins: 0,
-    enrolledCourses: 0,
-    completedCourses: 0,
-    lessonsCompleted: 0,
-    learningTime: "0h",
+    coins: 175,
+    enrolledCourses: 3,
+    completedCourses: 1,
+    lessonsCompleted: 11,
+    learningTime: "24h",
     skills: ["React", "JavaScript", "Python", "UI/UX"]
   });
 
@@ -63,7 +63,7 @@ export default function StudentProfile() {
     { 
       icon: BookOpen, 
       title: "First Course", 
-      locked: true,
+      locked: false,
       gradient: "from-blue-400 to-cyan-500"
     },
     { 
@@ -81,7 +81,7 @@ export default function StudentProfile() {
     { 
       icon: Star, 
       title: "100 Coins", 
-      locked: true,
+      locked: false,
       gradient: "from-green-400 to-emerald-500"
     }
   ];
@@ -164,20 +164,11 @@ export default function StudentProfile() {
                 
                 <div className="text-center sm:text-left mb-4 sm:mb-2">
                   <div className="flex items-center gap-3 mb-2 justify-center sm:justify-start flex-wrap">
-                    {isEditing ? (
-                      <input
-                        type="text"
-                        value={editForm.name}
-                        onChange={(e) => handleChange('name', e.target.value)}
-                        className="text-4xl font-bold text-white bg-white/10 backdrop-blur-xl border-2 border-white/20 rounded-2xl px-4 py-2 focus:border-blue-400 focus:outline-none"
-                      />
-                    ) : (
-                      <h1 className="text-4xl md:text-5xl font-bold text-white">
-                        {userData.name}
-                      </h1>
-                    )}
+                    <h1 className="text-4xl md:text-5xl font-bold text-white">
+                      {userData.name}
+                    </h1>
                   </div>
-                  <p className="text-xl text-gray-300 capitalize mb-3">{userData.role}</p>
+                  <p className="text-xl text-gray-300 capitalize">{userData.role}</p>
                 </div>
               </div>
 
@@ -199,15 +190,26 @@ export default function StudentProfile() {
                   </div>
                 </motion.div>
 
-                <motion.button
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={handleEdit}
-                  className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold rounded-2xl shadow-lg hover:shadow-blue-500/50 transition-all flex items-center gap-2 border border-blue-400/50"
-                >
-                  <Edit2 className="w-5 h-5" />
-                  Edit Profile
-                </motion.button>
+                {!isEditing ? (
+                  <motion.button
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={handleEdit}
+                    className="px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold rounded-2xl shadow-lg hover:shadow-blue-500/50 transition-all flex items-center gap-2 border border-blue-400/50"
+                  >
+                    <Edit2 className="w-5 h-5" />
+                    Edit Profile
+                  </motion.button>
+                ) : (
+                  <motion.button
+                    whileHover={{ scale: 1.05, y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={handleCancel}
+                    className="px-8 py-4 bg-white/10 backdrop-blur-xl border border-white/20 text-white font-bold rounded-2xl hover:bg-white/20 transition-all flex items-center gap-2"
+                  >
+                    Cancel
+                  </motion.button>
+                )}
               </div>
             </div>
           </div>
@@ -230,77 +232,77 @@ export default function StudentProfile() {
                 <h2 className="text-2xl font-bold text-white">About</h2>
               </div>
               
-              {isEditing ? (
-                <textarea
-                  value={editForm.bio}
-                  onChange={(e) => handleChange('bio', e.target.value)}
-                  className="w-full p-4 border-2 border-white/20 rounded-2xl focus:border-blue-400 focus:outline-none text-gray-300 bg-white/5 backdrop-blur-xl mb-6 min-h-[100px]"
-                  placeholder="Tell us about yourself..."
-                />
+              {!isEditing ? (
+                <>
+                  <p className="text-gray-300 mb-6 leading-relaxed">{userData.bio}</p>
+                  
+                  <div className="space-y-3">
+                    <motion.div whileHover={{ x: 5 }} className="flex items-center gap-3 text-gray-300 p-3 rounded-xl bg-white/5 backdrop-blur-xl border border-white/10">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                        <Mail className="w-5 h-5 text-white" />
+                      </div>
+                      <span className="text-sm">{userData.email}</span>
+                    </motion.div>
+                    
+                    <motion.div whileHover={{ x: 5 }} className="flex items-center gap-3 text-gray-300 p-3 rounded-xl bg-white/5 backdrop-blur-xl border border-white/10">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                        <MapPin className="w-5 h-5 text-white" />
+                      </div>
+                      <span className="text-sm">{userData.location}</span>
+                    </motion.div>
+                    
+                    <motion.div whileHover={{ x: 5 }} className="flex items-center gap-3 text-gray-300 p-3 rounded-xl bg-white/5 backdrop-blur-xl border border-white/10">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center">
+                        <Calendar className="w-5 h-5 text-white" />
+                      </div>
+                      <span className="text-sm">Joined {userData.joinedDate}</span>
+                    </motion.div>
+                  </div>
+                </>
               ) : (
-                <p className="text-gray-300 mb-6 leading-relaxed">{userData.bio}</p>
-              )}
-              
-              <div className="space-y-3">
-                <motion.div whileHover={{ x: 5 }} className="flex items-center gap-3 text-gray-300 p-3 rounded-xl bg-white/5 backdrop-blur-xl border border-white/10">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
-                    <Mail className="w-5 h-5 text-white" />
-                  </div>
-                  {isEditing ? (
-                    <input
-                      type="email"
-                      value={editForm.email}
-                      onChange={(e) => handleChange('email', e.target.value)}
-                      className="flex-1 px-3 py-2 border-2 border-white/20 rounded-lg focus:border-blue-400 focus:outline-none text-sm bg-white/5 text-white"
-                    />
-                  ) : (
-                    <span className="text-sm">{userData.email}</span>
-                  )}
-                </motion.div>
-                
-                <motion.div whileHover={{ x: 5 }} className="flex items-center gap-3 text-gray-300 p-3 rounded-xl bg-white/5 backdrop-blur-xl border border-white/10">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
-                    <MapPin className="w-5 h-5 text-white" />
-                  </div>
-                  {isEditing ? (
-                    <input
-                      type="text"
-                      value={editForm.location}
-                      onChange={(e) => handleChange('location', e.target.value)}
-                      className="flex-1 px-3 py-2 border-2 border-white/20 rounded-lg focus:border-blue-400 focus:outline-none text-sm bg-white/5 text-white"
-                    />
-                  ) : (
-                    <span className="text-sm">{userData.location}</span>
-                  )}
-                </motion.div>
-                
-                <motion.div whileHover={{ x: 5 }} className="flex items-center gap-3 text-gray-300 p-3 rounded-xl bg-white/5 backdrop-blur-xl border border-white/10">
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center">
-                    <Calendar className="w-5 h-5 text-white" />
-                  </div>
-                  <span className="text-sm">Joined {userData.joinedDate}</span>
-                </motion.div>
-              </div>
+                <>
+                  <div className="space-y-5">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-300 mb-2">Full Name</label>
+                      <input
+                        type="text"
+                        value={editForm.name}
+                        onChange={(e) => handleChange('name', e.target.value)}
+                        className="w-full px-4 py-3 border-2 border-white/20 rounded-xl focus:border-blue-400 focus:outline-none text-white bg-white/5 backdrop-blur-xl"
+                      />
+                    </div>
 
-              {isEditing && (
-                <div className="flex gap-3 mt-6">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-300 mb-2">Bio</label>
+                      <textarea
+                        value={editForm.bio}
+                        onChange={(e) => handleChange('bio', e.target.value)}
+                        className="w-full px-4 py-3 border-2 border-white/20 rounded-xl focus:border-blue-400 focus:outline-none text-white bg-white/5 backdrop-blur-xl min-h-[100px]"
+                        placeholder="Tell us about yourself..."
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-300 mb-2">Location</label>
+                      <input
+                        type="text"
+                        value={editForm.location}
+                        onChange={(e) => handleChange('location', e.target.value)}
+                        className="w-full px-4 py-3 border-2 border-white/20 rounded-xl focus:border-blue-400 focus:outline-none text-white bg-white/5 backdrop-blur-xl"
+                      />
+                    </div>
+                  </div>
+
                   <motion.button
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={handleSave}
-                    className="flex-1 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-blue-500/50 transition-all"
+                    className="w-full mt-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-blue-500/50 transition-all flex items-center justify-center gap-2"
                   >
+                    <Shield className="w-5 h-5" />
                     Save Changes
                   </motion.button>
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={handleCancel}
-                    className="flex-1 py-3 bg-white/10 backdrop-blur-xl border border-white/20 text-white font-bold rounded-xl hover:bg-white/20 transition-all"
-                  >
-                    Cancel
-                  </motion.button>
-                </div>
+                </>
               )}
             </motion.div>
 

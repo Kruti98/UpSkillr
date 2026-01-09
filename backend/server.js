@@ -31,6 +31,8 @@ app.use(authorize)
 
 app.get("/" , (req, res)=>{
     res.send("Upskillr backend")
+    
+
 })
 
 app.listen(5000, async()=>{

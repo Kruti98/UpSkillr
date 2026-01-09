@@ -60,7 +60,7 @@ export default function Layout({ children }) {
         }
     };
 
-    const handleDashboardClick = () => {
+    const handleDashboardClick = () => { 
         setIsUserMenuOpen(false);
         
         // Navigate to appropriate dashboard based on user type
@@ -68,7 +68,7 @@ export default function Layout({ children }) {
             navigate('/learner-dashboard');
         } else if (userType === 'instructor') {
             navigate('/instructor-dashboard');
-        }
+        }   
     };
 
     const handleProfileClick = () => {

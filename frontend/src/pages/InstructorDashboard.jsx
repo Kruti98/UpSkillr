@@ -260,6 +260,92 @@ export default function InstructorDashboard() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="space-y-6"
           >
+            {/* Course Categories Chart */}
+            <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
+              <h3 className="text-lg font-bold text-white mb-6">Course Categories</h3>
+              
+              {totalCourses > 0 ? (
+                <div className="flex flex-col items-center">
+                  {/* Donut Chart */}
+                  <svg width="200" height="200" viewBox="0 0 200 200" className="mb-6">
+                    {/* Background circle */}
+                    <circle cx="100" cy="100" r="80" fill="none" />
+                    
+                    {/* Development - 45% (Blue) */}
+                    <circle
+                      cx="100"
+                      cy="100"
+                      r="70"
+                      fill="none"
+                      stroke="#5B8FF9"
+                      strokeWidth="40"
+                      strokeDasharray="198 440"
+                      strokeDashoffset="0"
+                      transform="rotate(-90 100 100)"
+                    />
+                    
+                    {/* Design - 35% (Orange) */}
+                    <circle
+                      cx="100"
+                      cy="100"
+                      r="70"
+                      fill="none"
+                      stroke="#F59E0B"
+                      strokeWidth="40"
+                      strokeDasharray="154 440"
+                      strokeDashoffset="-198"
+                      transform="rotate(-90 100 100)"
+                    />
+                    
+                    {/* Data Science - 20% (Green) */}
+                    <circle
+                      cx="100"
+                      cy="100"
+                      r="70"
+                      fill="none"
+                      stroke="#10B981"
+                      strokeWidth="40"
+                      strokeDasharray="88 440"
+                      strokeDashoffset="-352"
+                      transform="rotate(-90 100 100)"
+                    />
+                  </svg>
+                  
+                  {/* Legend */}
+                  <div className="space-y-3 w-full">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full bg-[#5B8FF9]"></div>
+                        <span className="text-sm text-gray-300">Development</span>
+                      </div>
+                      <span className="text-sm font-semibold text-white">45%</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full bg-[#F59E0B]"></div>
+                        <span className="text-sm text-gray-300">Design</span>
+                      </div>
+                      <span className="text-sm font-semibold text-white">35%</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full bg-[#10B981]"></div>
+                        <span className="text-sm text-gray-300">Data Science</span>
+                      </div>
+                      <span className="text-sm font-semibold text-white">20%</span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center py-8">
+                  <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-blue-400/20 flex items-center justify-center">
+                    <BarChart3 className="w-8 h-8 text-cyan-400" />
+                  </div>
+                  <p className="text-sm text-gray-400">Create courses to see category distribution</p>
+                </div>
+              )}
+            </div>
+
             {/* Quick Actions */}
             <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6">
               <h3 className="text-lg font-bold text-white mb-4">Quick Actions</h3>
