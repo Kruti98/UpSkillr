@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { 
   Mail, 
@@ -20,51 +20,115 @@ import {
   Clock,
   Target,
   MessageSquare,
-  Download,
   Share2,
   Sparkles,
   Zap,
   Trophy
 } from "lucide-react";
+import { 
+  getMeApi, 
+  getInstructorDashboardApi, 
+  updateInstructorProfileApi 
+} from "../api/auth";
 
 export default function InstructorProfile() {
   const [isEditing, setIsEditing] = useState(false);
+  const [userData, setUserData] = useState(null);
+  const [editForm, setEditForm] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Dynamic instructor data - can be passed as props
-  const [instructorData, setInstructorData] = useState({
-    name: "John Doe",
-    role: "Instructor",
-    title: "Senior Full-Stack Developer & Educator",
-    email: "john.doe@example.com",
-    location: "San Francisco, CA",
-    joinedDate: "January 2024",
-    bio: "Passionate educator with 10+ years of industry experience. I love teaching and helping students achieve their career goals through practical, real-world projects.",
-    website: "johndoe.dev",
-    expertise: ["Web Development", "React", "Node.js", "Python", "System Design"],
-    totalCourses: 0,
-    totalStudents: 0,
-    totalRevenue: 0,
-    averageRating: 0,
-    totalReviews: 0,
-    teachingHours: 0,
-    responseTime: "2h",
-    languages: ["English", "Spanish"]
-  });
+  // Fetch instructor profile data
+  useEffect(() => {
+    fetchInstructorProfile();
+  }, []);
 
-  const [editForm, setEditForm] = useState(instructorData);
+  const fetchInstructorProfile = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      
+      // Fetch both user data and dashboard stats
+      const [user, dashboard] = await Promise.all([
+        getMeApi(),
+        getInstructorDashboardApi()
+      ]);
+      
+      const mappedUserData = {
+        name: user.name || "Instructor",
+        role: user.role || "Instructor",
+        title: user.title || "Senior Full-Stack Developer & Educator",
+        email: user.email || "",
+        location: user.location || "—",
+        joinedDate: user.createdAt
+          ? new Date(user.createdAt).toLocaleDateString("en-US", {
+              month: "long",
+              year: "numeric"
+            })
+          : "—",
+        bio: user.bio || user.about || "Passionate educator with years of industry experience.",
+        website: user.website || "—",
+        expertise: user.expertise || user.skills || ["Web Development", "Programming"],
+        totalCourses: dashboard.totalCourses || dashboard.coursesCreated || 0,
+        totalStudents: dashboard.totalStudents || dashboard.studentsEnrolled || 0,
+        totalRevenue: dashboard.totalRevenue || dashboard.earnings || 0,
+        averageRating: dashboard.averageRating || dashboard.rating || 0,
+        totalReviews: dashboard.totalReviews || dashboard.reviewCount || 0,
+        teachingHours: dashboard.teachingHours || dashboard.hoursTeaching || 0,
+        responseTime: dashboard.responseTime || "2h",
+        languages: user.languages || ["English"],
+        linkedIn: user.linkedIn || "linkedin.com/in/instructor",
+        github: user.github || "github.com/instructor",
+        twitter: user.twitter || "@instructor"
+      };
+
+      setUserData(mappedUserData);
+      setEditForm(mappedUserData);
+    } catch (err) {
+      console.error("Error fetching instructor profile:", err);
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleEdit = () => {
-    setEditForm(instructorData);
+    setEditForm(userData);
     setIsEditing(true);
   };
 
-  const handleSave = () => {
-    setInstructorData(editForm);
-    setIsEditing(false);
+  const handleSave = async () => {
+    try {
+      const payload = {
+        name: editForm.name,
+        title: editForm.title,
+        email: editForm.email,
+        location: editForm.location,
+        bio: editForm.bio,
+        website: editForm.website,
+        expertise: editForm.expertise,
+        languages: editForm.languages,
+        linkedIn: editForm.linkedIn,
+        github: editForm.github,
+        twitter: editForm.twitter
+      };
+
+      await updateInstructorProfileApi(payload);
+      
+      setUserData(prev => ({
+        ...prev,
+        ...payload
+      }));
+
+      setIsEditing(false);
+    } catch (err) {
+      console.error("Profile update failed:", err);
+      alert("Failed to update profile. Please try again.");
+    }
   };
 
   const handleCancel = () => {
-    setEditForm(instructorData);
+    setEditForm(userData);
     setIsEditing(false);
   };
 
@@ -77,37 +141,67 @@ export default function InstructorProfile() {
       icon: BookOpen, 
       title: "First Course", 
       description: "Published your first course",
-      locked: true,
+      locked: !userData || userData.totalCourses === 0,
       gradient: "from-blue-400 to-cyan-500"
     },
     { 
       icon: Users, 
       title: "100 Students", 
       description: "Reached 100 students milestone",
-      locked: true,
+      locked: !userData || userData.totalStudents < 100,
       gradient: "from-purple-400 to-pink-500"
     },
     { 
       icon: Star, 
       title: "5-Star Rating", 
       description: "Achieved 5-star average rating",
-      locked: true,
+      locked: !userData || userData.averageRating < 5,
       gradient: "from-yellow-400 to-orange-500"
     },
     { 
       icon: Trophy, 
       title: "Top Instructor", 
       description: "Became a top-rated instructor",
-      locked: true,
+      locked: !userData || userData.averageRating < 4.8 || userData.totalStudents < 500,
       gradient: "from-green-400 to-emerald-500"
     }
   ];
+
+  // Loading state
+  if (loading || !userData || !editForm) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-[#0a0e27] via-[#1a1f3a] to-[#0f1729] flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-white text-xl">Loading profile...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-[#0a0e27] via-[#1a1f3a] to-[#0f1729] flex items-center justify-center">
+        <div className="text-center bg-red-500/10 backdrop-blur-xl border border-red-500/20 rounded-3xl p-8 max-w-md">
+          <p className="text-red-400 text-xl mb-4">Error loading profile</p>
+          <p className="text-gray-400 mb-6">{error}</p>
+          <button
+            onClick={fetchInstructorProfile}
+            className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-xl"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const stats = [
     {
       icon: BookOpen,
       label: "Total Courses",
-      value: instructorData.totalCourses,
+      value: userData.totalCourses,
       color: "from-blue-400 to-cyan-500",
       bgColor: "from-blue-50 to-cyan-50",
       iconBg: "bg-blue-500"
@@ -115,7 +209,7 @@ export default function InstructorProfile() {
     {
       icon: Users,
       label: "Total Students",
-      value: instructorData.totalStudents.toLocaleString(),
+      value: userData.totalStudents.toLocaleString(),
       color: "from-purple-400 to-pink-500",
       bgColor: "from-purple-50 to-pink-50",
       iconBg: "bg-purple-500"
@@ -123,7 +217,7 @@ export default function InstructorProfile() {
     {
       icon: DollarSign,
       label: "Total Revenue",
-      value: `$${instructorData.totalRevenue.toLocaleString()}`,
+      value: `$${userData.totalRevenue.toLocaleString()}`,
       color: "from-green-400 to-emerald-500",
       bgColor: "from-green-50 to-emerald-50",
       iconBg: "bg-green-500"
@@ -131,7 +225,7 @@ export default function InstructorProfile() {
     {
       icon: Star,
       label: "Average Rating",
-      value: instructorData.averageRating > 0 ? instructorData.averageRating.toFixed(1) : "0.0",
+      value: userData.averageRating > 0 ? userData.averageRating.toFixed(1) : "0.0",
       color: "from-orange-400 to-yellow-500",
       bgColor: "from-orange-50 to-yellow-50",
       iconBg: "bg-orange-500"
@@ -139,10 +233,10 @@ export default function InstructorProfile() {
   ];
 
   const socialLinks = [
-    { icon: Globe, label: "Website", value: instructorData.website, color: "from-blue-400 to-blue-600" },
-    { icon: Linkedin, label: "LinkedIn", value: "linkedin.com/in/johndoe", color: "from-blue-500 to-blue-700" },
-    { icon: Github, label: "GitHub", value: "github.com/johndoe", color: "from-gray-600 to-gray-800" },
-    { icon: Twitter, label: "Twitter", value: "@johndoe", color: "from-sky-400 to-blue-500" }
+    { icon: Globe, label: "Website", value: userData.website, color: "from-blue-400 to-blue-600" },
+    { icon: Linkedin, label: "LinkedIn", value: userData.linkedIn, color: "from-blue-500 to-blue-700" },
+    { icon: Github, label: "GitHub", value: userData.github, color: "from-gray-600 to-gray-800" },
+    { icon: Twitter, label: "Twitter", value: userData.twitter, color: "from-sky-400 to-blue-500" }
   ];
 
   return (
@@ -193,7 +287,7 @@ export default function InstructorProfile() {
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-cyan-400 to-purple-500 rounded-3xl blur-xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
                   <div className="relative w-48 h-48 rounded-3xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center text-white text-7xl font-bold shadow-2xl border-4 border-white/20">
-                    {instructorData.name.charAt(0)}
+                    {userData.name.charAt(0)}
                     <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center border-4 border-[#0a0e27]">
                       <Sparkles className="w-4 h-4 text-white" />
                     </div>
@@ -211,10 +305,10 @@ export default function InstructorProfile() {
                       />
                     ) : (
                       <h1 className="text-4xl md:text-5xl font-bold text-white">
-                        {instructorData.name}
+                        {userData.name}
                       </h1>
                     )}
-                    {instructorData.averageRating >= 4.5 && (
+                    {userData.averageRating >= 4.5 && (
                       <motion.div 
                         whileHover={{ scale: 1.1 }}
                         className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full shadow-lg"
@@ -232,39 +326,50 @@ export default function InstructorProfile() {
                       className="text-xl text-gray-300 mb-3 bg-white/10 backdrop-blur-xl border-2 border-white/20 rounded-xl px-4 py-2 focus:border-cyan-400 focus:outline-none w-full"
                     />
                   ) : (
-                    <p className="text-xl text-gray-300 mb-3">{instructorData.title}</p>
+                    <p className="text-xl text-gray-300 mb-3">{userData.title}</p>
                   )}
                   <div className="flex items-center gap-4 text-sm text-gray-400 justify-center sm:justify-start flex-wrap">
                     <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-1 bg-white/5 px-3 py-1.5 rounded-full backdrop-blur-xl">
                       <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
                       <span className="font-semibold text-white">
-                        {instructorData.averageRating > 0 ? instructorData.averageRating.toFixed(1) : "0.0"}
+                        {userData.averageRating > 0 ? userData.averageRating.toFixed(1) : "0.0"}
                       </span>
-                      {instructorData.totalReviews > 0 && (
-                        <span>({instructorData.totalReviews})</span>
+                      {userData.totalReviews > 0 && (
+                        <span>({userData.totalReviews})</span>
                       )}
                     </motion.div>
                     <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-1 bg-white/5 px-3 py-1.5 rounded-full backdrop-blur-xl">
                       <Users className="w-4 h-4 text-cyan-400" />
-                      <span className="text-white">{instructorData.totalStudents.toLocaleString()} students</span>
+                      <span className="text-white">{userData.totalStudents.toLocaleString()} students</span>
                     </motion.div>
                     <motion.div whileHover={{ scale: 1.05 }} className="flex items-center gap-1 bg-white/5 px-3 py-1.5 rounded-full backdrop-blur-xl">
                       <BookOpen className="w-4 h-4 text-purple-400" />
-                      <span className="text-white">{instructorData.totalCourses} courses</span>
+                      <span className="text-white">{userData.totalCourses} courses</span>
                     </motion.div>
                   </div>
                 </div>
               </div>
 
-              <motion.button
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={handleEdit}
-                className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-2xl shadow-lg hover:shadow-cyan-500/50 transition-all flex items-center gap-2 self-center lg:self-end border border-cyan-400/50"
-              >
-                <Edit2 className="w-5 h-5" />
-                Edit Profile
-              </motion.button>
+              {!isEditing ? (
+                <motion.button
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={handleEdit}
+                  className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-2xl shadow-lg hover:shadow-cyan-500/50 transition-all flex items-center gap-2 self-center lg:self-end border border-cyan-400/50"
+                >
+                  <Edit2 className="w-5 h-5" />
+                  Edit Profile
+                </motion.button>
+              ) : (
+                <motion.button
+                  whileHover={{ scale: 1.05, y: -2 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={handleCancel}
+                  className="px-8 py-4 bg-white/10 backdrop-blur-xl border border-white/20 text-white font-bold rounded-2xl hover:bg-white/20 transition-all flex items-center gap-2 self-center lg:self-end"
+                >
+                  Cancel
+                </motion.button>
+              )}
             </div>
           </div>
         </motion.div>
@@ -294,7 +399,7 @@ export default function InstructorProfile() {
                   placeholder="Tell us about yourself..."
                 />
               ) : (
-                <p className="text-gray-300 mb-6 leading-relaxed">{instructorData.bio}</p>
+                <p className="text-gray-300 mb-6 leading-relaxed">{userData.bio}</p>
               )}
               
               <div className="space-y-3">
@@ -310,7 +415,7 @@ export default function InstructorProfile() {
                       className="flex-1 px-3 py-2 border-2 border-white/20 rounded-lg focus:border-cyan-400 focus:outline-none text-sm bg-white/5 text-white"
                     />
                   ) : (
-                    <span className="text-sm">{instructorData.email}</span>
+                    <span className="text-sm">{userData.email}</span>
                   )}
                 </motion.div>
                 
@@ -326,7 +431,7 @@ export default function InstructorProfile() {
                       className="flex-1 px-3 py-2 border-2 border-white/20 rounded-lg focus:border-cyan-400 focus:outline-none text-sm bg-white/5 text-white"
                     />
                   ) : (
-                    <span className="text-sm">{instructorData.location}</span>
+                    <span className="text-sm">{userData.location}</span>
                   )}
                 </motion.div>
                 
@@ -334,14 +439,14 @@ export default function InstructorProfile() {
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center">
                     <Calendar className="w-5 h-5 text-white" />
                   </div>
-                  <span className="text-sm">Teaching since {instructorData.joinedDate}</span>
+                  <span className="text-sm">Teaching since {userData.joinedDate}</span>
                 </motion.div>
 
                 <motion.div whileHover={{ x: 5 }} className="flex items-center gap-3 text-gray-300 p-3 rounded-xl bg-white/5 backdrop-blur-xl border border-white/10">
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
                     <Clock className="w-5 h-5 text-white" />
                   </div>
-                  <span className="text-sm">Responds in {instructorData.responseTime}</span>
+                  <span className="text-sm">Responds in {userData.responseTime}</span>
                 </motion.div>
               </div>
 
@@ -381,7 +486,7 @@ export default function InstructorProfile() {
                 <h2 className="text-2xl font-bold text-white">Expertise</h2>
               </div>
               <div className="flex flex-wrap gap-3">
-                {instructorData.expertise.map((skill, index) => (
+                {userData.expertise.map((skill, index) => (
                   <motion.span
                     key={skill}
                     initial={{ opacity: 0, scale: 0.8 }}
@@ -410,7 +515,7 @@ export default function InstructorProfile() {
                 <h2 className="text-2xl font-bold text-white">Languages</h2>
               </div>
               <div className="space-y-3">
-                {instructorData.languages.map((language, index) => (
+                {userData.languages.map((language, index) => (
                   <motion.div 
                     key={language}
                     whileHover={{ x: 5 }}
@@ -479,7 +584,7 @@ export default function InstructorProfile() {
                 </div>
               </div>
 
-              {instructorData.totalCourses === 0 ? (
+              {userData.totalCourses === 0 ? (
                 <div className="text-center py-16">
                   <motion.div
                     initial={{ scale: 0 }}
@@ -535,7 +640,7 @@ export default function InstructorProfile() {
             </motion.div>
 
             {/* Additional Stats */}
-            {instructorData.totalCourses > 0 && (
+            {userData.totalCourses > 0 && (
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -553,14 +658,14 @@ export default function InstructorProfile() {
                     <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
                       <Video className="w-8 h-8" />
                     </div>
-                    <div className="text-3xl font-bold mb-1">{instructorData.teachingHours}h</div>
+                    <div className="text-3xl font-bold mb-1">{userData.teachingHours}h</div>
                     <div className="text-sm text-white/80">Teaching Hours</div>
                   </motion.div>
                   <motion.div whileHover={{ scale: 1.05 }} className="text-center p-4 rounded-2xl bg-white/10 backdrop-blur-xl">
                     <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center">
                       <MessageSquare className="w-8 h-8" />
                     </div>
-                    <div className="text-3xl font-bold mb-1">{instructorData.responseTime}</div>
+                    <div className="text-3xl font-bold mb-1">{userData.responseTime}</div>
                     <div className="text-sm text-white/80">Avg Response Time</div>
                   </motion.div>
                   <motion.div whileHover={{ scale: 1.05 }} className="text-center p-4 rounded-2xl bg-white/10 backdrop-blur-xl">
@@ -628,7 +733,7 @@ export default function InstructorProfile() {
                 ))}
               </div>
 
-              {instructorData.totalCourses === 0 && (
+              {userData.totalCourses === 0 && (
                 <motion.p 
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
