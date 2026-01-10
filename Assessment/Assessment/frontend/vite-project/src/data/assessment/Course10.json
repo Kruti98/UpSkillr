@@ -1,0 +1,125 @@
+{
+  "courseTitle": "Course10",
+  "courseSubject": "Mobile App Development ",
+  "totalQuestions": 15,
+  "totalMarks": 30,
+  "duration": 15,
+  "pointsPerQuestion": 2,
+  "questions": [
+  {
+    "id": 1,
+    "type": "mcq",
+    "question": "What is the main advantage of using React Native?",
+    "options": [
+      "Separate codebases for iOS and Android",
+      "Write once, run on multiple platforms",
+      "Only works on Android",
+      "No JavaScript required"
+    ],
+    "answer": "Write once, run on multiple platforms"
+  },
+  {
+    "id": 2,
+    "type": "true_false",
+    "question": "React Native allows building mobile apps using JavaScript and React.",
+    "answer": "True"
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "question": "Which language is primarily used in React Native development?",
+    "options": ["Java", "Swift", "JavaScript", "Kotlin"],
+    "answer": "JavaScript"
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "question": "Which component is used to display text in React Native?",
+    "options": ["<Div>", "<Span>", "<Text>", "<Label>"],
+    "answer": "<Text>"
+  },
+  {
+    "id": 5,
+    "type": "true_false",
+    "question": "React Native uses native components under the hood.",
+    "answer": "True"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "question": "Which tool helps create and manage React Native projects easily?",
+    "options": ["Expo", "Xcode", "Android Studio", "Gradle"],
+    "answer": "Expo"
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "question": "Which component is used for handling user touch events?",
+    "options": ["View", "Text", "TouchableOpacity", "ScrollView"],
+    "answer": "TouchableOpacity"
+  },
+  {
+    "id": 8,
+    "type": "true_false",
+    "question": "React Native apps can access device features like camera and GPS.",
+    "answer": "True"
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "question": "Which navigation library is commonly used in React Native?",
+    "options": [
+      "React Router",
+      "React Navigation",
+      "Next.js Router",
+      "Vue Router"
+    ],
+    "answer": "React Navigation"
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "question": "What is the purpose of App Store and Play Store publishing?",
+    "options": [
+      "Run apps locally",
+      "Share apps publicly with users",
+      "Test apps only",
+      "Edit app code"
+    ],
+    "answer": "Share apps publicly with users"
+  },
+  {
+    "id": 11,
+    "type": "true_false",
+    "question": "State is used to manage dynamic data in a React Native app.",
+    "answer": "True"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "question": "Which file usually contains the main app component?",
+    "options": ["index.js", "package.json", "App.js", "config.js"],
+    "answer": "App.js"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "question": "Which API is commonly used for network requests in React Native?",
+    "options": ["fetch", "axios", "XMLHttpRequest", "All of the above"],
+    "answer": "All of the above"
+  },
+  {
+    "id": 14,
+    "type": "true_false",
+    "question": "React Native supports hot reloading during development.",
+    "answer": "True"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "question": "Which platform requires an Apple Developer account for app publishing?",
+    "options": ["Android", "iOS", "Windows", "Linux"],
+    "answer": "iOS"
+  }
+]
+}

@@ -1,0 +1,131 @@
+{
+  "courseTitle": "Course8",
+  "courseSubject": "UI/UX Design Fundamentals",
+  "totalQuestions": 15,
+  "totalMarks": 30,
+  "duration": 15,
+  "pointsPerQuestion": 2,
+  "questions": [
+  {
+    "id": 1,
+    "type": "mcq",
+    "question": "What does UI stand for in design?",
+    "options": [
+      "User Interaction",
+      "User Interface",
+      "Universal Interface",
+      "User Integration"
+    ],
+    "answer": "User Interface"
+  },
+  {
+    "id": 2,
+    "type": "true_false",
+    "question": "UX design focuses on the overall user experience of a product.",
+    "answer": "True"
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "question": "Which tool is commonly used for UI/UX design and prototyping?",
+    "options": ["Photoshop", "Figma", "VS Code", "Excel"],
+    "answer": "Figma"
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "question": "What is a wireframe?",
+    "options": [
+      "A final high-fidelity design",
+      "A low-fidelity layout of a design",
+      "A color palette",
+      "A design system"
+    ],
+    "answer": "A low-fidelity layout of a design"
+  },
+  {
+    "id": 5,
+    "type": "true_false",
+    "question": "Consistency in UI design improves usability.",
+    "answer": "True"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "question": "Which design principle helps users easily understand actions?",
+    "options": ["Contrast", "Affordance", "Alignment", "Repetition"],
+    "answer": "Affordance"
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "question": "What is the main goal of UX research?",
+    "options": [
+      "Choose colors",
+      "Understand user needs",
+      "Create animations",
+      "Design logos"
+    ],
+    "answer": "Understand user needs"
+  },
+  {
+    "id": 8,
+    "type": "true_false",
+    "question": "Prototypes are used to test user interactions before development.",
+    "answer": "True"
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "question": "Which color principle ensures text readability?",
+    "options": ["Saturation", "Hue", "Contrast", "Brightness"],
+    "answer": "Contrast"
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "question": "What is a user persona?",
+    "options": [
+      "A fictional character representing a user",
+      "A real customer profile",
+      "A UI component",
+      "A design tool"
+    ],
+    "answer": "A fictional character representing a user"
+  },
+  {
+    "id": 11,
+    "type": "true_false",
+    "question": "Good UX design reduces user frustration.",
+    "answer": "True"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "question": "Which Figma feature allows real-time collaboration?",
+    "options": ["Components", "Auto Layout", "Multiplayer Editing", "Plugins"],
+    "answer": "Multiplayer Editing"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "question": "Which design concept refers to arranging elements in a clear structure?",
+    "options": ["Hierarchy", "Balance", "Whitespace", "Proximity"],
+    "answer": "Hierarchy"
+  },
+  {
+    "id": 14,
+    "type": "true_false",
+    "question": "UX design is only about visual appearance.",
+    "answer": "False"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "question": "Which UX method is used to evaluate usability?",
+    "options": ["User Testing", "Mood Boarding", "Storyboarding", "Color Theory"],
+    "answer": "User Testing"
+  }
+]
+
+  }

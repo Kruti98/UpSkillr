@@ -1,0 +1,137 @@
+
+{
+  "courseTitle": "Course1",
+  "courseSubject": "Complete React Development",
+  "totalQuestions": 15,
+  "totalMarks": 30,
+  "duration": 15,
+  "pointsPerQuestion": 2,
+  "questions": [
+  {
+    "id": 1,
+    "type": "mcq",
+    "question": "What is React primarily used for?",
+    "options": [
+      "Database management",
+      "Building user interfaces",
+      "Server-side scripting",
+      "Operating systems"
+    ],
+    "answer": "Building user interfaces"
+  },
+  {
+    "id": 2,
+    "type": "true_false",
+    "question": "React is a JavaScript library developed by Facebook.",
+    "answer": "True"
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "question": "What is a React component?",
+    "options": [
+      "A database table",
+      "A reusable piece of UI",
+      "A CSS file",
+      "A server process"
+    ],
+    "answer": "A reusable piece of UI"
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "question": "Which hook is used to manage state in a functional component?",
+    "options": ["useEffect", "useContext", "useState", "useReducer"],
+    "answer": "useState"
+  },
+  {
+    "id": 5,
+    "type": "true_false",
+    "question": "Props are used to pass data from parent to child components.",
+    "answer": "True"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "question": "What is the purpose of useEffect hook?",
+    "options": [
+      "Handle events",
+      "Perform side effects",
+      "Update UI directly",
+      "Create components"
+    ],
+    "answer": "Perform side effects"
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "question": "Which state management tool is commonly used with React?",
+    "options": ["Redux", "MySQL", "MongoDB", "Bootstrap"],
+    "answer": "Redux"
+  },
+  {
+    "id": 8,
+    "type": "true_false",
+    "question": "Context API helps avoid prop drilling.",
+    "answer": "True"
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "question": "Which method is used to create a React app quickly?",
+    "options": ["npm init react", "create-react-app", "react-new", "npm react-app"],
+    "answer": "create-react-app"
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "question": "What does JSX stand for?",
+    "options": [
+      "JavaScript XML",
+      "Java Syntax Extension",
+      "JSON XML",
+      "JavaScript XHTML"
+    ],
+    "answer": "JavaScript XML"
+  },
+  {
+    "id": 11,
+    "type": "true_false",
+    "question": "React uses a virtual DOM to improve performance.",
+    "answer": "True"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "question": "Which hook is best suited for complex state logic?",
+    "options": ["useState", "useEffect", "useReducer", "useRef"],
+    "answer": "useReducer"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "question": "Which framework is built on top of React for server-side rendering?",
+    "options": ["Angular", "Vue", "Next.js", "Svelte"],
+    "answer": "Next.js"
+  },
+  {
+    "id": 14,
+    "type": "true_false",
+    "question": "Redux is mandatory for all React applications.",
+    "answer": "False"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "question": "Which feature of Next.js helps with SEO?",
+    "options": [
+      "Client-side routing",
+      "Server-side rendering",
+      "CSS modules",
+      "Redux integration"
+    ],
+    "answer": "Server-side rendering"
+  }
+]
+
+}

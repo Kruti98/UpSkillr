@@ -1,0 +1,135 @@
+{
+  "courseTitle": "Course11",
+  "courseSubject": "Cybersecurity Essentials",
+  "totalQuestions": 15,
+  "totalMarks": 30,
+  "duration": 15,
+  "pointsPerQuestion": 2,
+  "questions": [
+  {
+    "id": 1,
+    "type": "mcq",
+    "question": "What is cybersecurity?",
+    "options": [
+      "Protecting physical buildings",
+      "Protecting systems, networks, and data",
+      "Developing software",
+      "Managing databases"
+    ],
+    "answer": "Protecting systems, networks, and data"
+  },
+  {
+    "id": 2,
+    "type": "true_false",
+    "question": "Cybersecurity helps protect data from unauthorized access.",
+    "answer": "True"
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "question": "Which of the following is a common cyber threat?",
+    "options": ["Malware", "Spreadsheet", "Compiler", "Router"],
+    "answer": "Malware"
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "question": "What does malware stand for?",
+    "options": [
+      "Malicious Software",
+      "Managed Hardware",
+      "Main Logical Ware",
+      "Manual Software"
+    ],
+    "answer": "Malicious Software"
+  },
+  {
+    "id": 5,
+    "type": "true_false",
+    "question": "Antivirus software helps detect and remove malware.",
+    "answer": "True"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "question": "Which type of attack tricks users into revealing sensitive information?",
+    "options": ["DDoS", "Phishing", "Brute Force", "SQL Injection"],
+    "answer": "Phishing"
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "question": "Which security measure controls incoming and outgoing network traffic?",
+    "options": ["Firewall", "Antivirus", "Router", "Switch"],
+    "answer": "Firewall"
+  },
+  {
+    "id": 8,
+    "type": "true_false",
+    "question": "Using strong passwords improves security.",
+    "answer": "True"
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "question": "What does HTTPS provide?",
+    "options": [
+      "Faster internet",
+      "Encrypted communication",
+      "Free websites",
+      "Cloud storage"
+    ],
+    "answer": "Encrypted communication"
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "question": "Which attack floods a system with traffic to make it unavailable?",
+    "options": ["Phishing", "Malware", "DDoS", "Man-in-the-Middle"],
+    "answer": "DDoS"
+  },
+  {
+    "id": 11,
+    "type": "true_false",
+    "question": "Regular software updates help fix security vulnerabilities.",
+    "answer": "True"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "question": "Which principle means giving users only the access they need?",
+    "options": [
+      "Open Access",
+      "Least Privilege",
+      "Full Control",
+      "Admin Rights"
+    ],
+    "answer": "Least Privilege"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "question": "What is two-factor authentication (2FA)?",
+    "options": [
+      "Using two passwords",
+      "A security method requiring two verification steps",
+      "Logging in twice",
+      "Using two usernames"
+    ],
+    "answer": "A security method requiring two verification steps"
+  },
+  {
+    "id": 14,
+    "type": "true_false",
+    "question": "Public Wi-Fi networks are always secure.",
+    "answer": "False"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "question": "Which cybersecurity role focuses on defending systems from attacks?",
+    "options": ["Ethical Hacker", "Security Analyst", "Data Scientist", "Web Designer"],
+    "answer": "Security Analyst"
+  }
+]
+}

@@ -1,0 +1,131 @@
+{
+  "courseTitle": "Course6",
+  "courseSubject": "AWS Cloud Practitioner ",
+  "totalQuestions": 15,
+  "totalMarks": 30,
+  "duration": 15,
+  "pointsPerQuestion": 2,
+  "questions": [
+  {
+    "id": 1,
+    "type": "mcq",
+    "question": "What does AWS stand for?",
+    "options": [
+      "Advanced Web Services",
+      "Amazon Web Services",
+      "Automated Web Solutions",
+      "Amazon Wide Systems"
+    ],
+    "answer": "Amazon Web Services"
+  },
+  {
+    "id": 2,
+    "type": "true_false",
+    "question": "Cloud computing allows users to access IT resources over the internet.",
+    "answer": "True"
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "question": "Which AWS service provides scalable virtual servers?",
+    "options": ["S3", "EC2", "RDS", "Lambda"],
+    "answer": "EC2"
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "question": "Which AWS service is used for object storage?",
+    "options": ["EBS", "EC2", "S3", "DynamoDB"],
+    "answer": "S3"
+  },
+  {
+    "id": 5,
+    "type": "true_false",
+    "question": "AWS follows a pay-as-you-go pricing model.",
+    "answer": "True"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "question": "Which AWS service allows you to run code without managing servers?",
+    "options": ["EC2", "ECS", "Lambda", "Lightsail"],
+    "answer": "Lambda"
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "question": "Which AWS service is a fully managed relational database?",
+    "options": ["DynamoDB", "S3", "RDS", "Redshift"],
+    "answer": "RDS"
+  },
+  {
+    "id": 8,
+    "type": "true_false",
+    "question": "An AWS Region is a physical location with multiple Availability Zones.",
+    "answer": "True"
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "question": "Which AWS service helps distribute traffic across multiple EC2 instances?",
+    "options": [
+      "CloudFront",
+      "Elastic Load Balancing",
+      "Auto Scaling",
+      "Route 53"
+    ],
+    "answer": "Elastic Load Balancing"
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "question": "What is the main benefit of Amazon CloudFront?",
+    "options": [
+      "Database management",
+      "Content delivery with low latency",
+      "Virtual machine hosting",
+      "Monitoring services"
+    ],
+    "answer": "Content delivery with low latency"
+  },
+  {
+    "id": 11,
+    "type": "true_false",
+    "question": "AWS IAM is used to manage users, roles, and permissions.",
+    "answer": "True"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "question": "Which AWS service is used for monitoring and logging?",
+    "options": ["CloudTrail", "CloudWatch", "Inspector", "GuardDuty"],
+    "answer": "CloudWatch"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "question": "Which AWS pricing option offers the highest discount for long-term workloads?",
+    "options": [
+      "On-Demand",
+      "Spot Instances",
+      "Reserved Instances",
+      "Free Tier"
+    ],
+    "answer": "Reserved Instances"
+  },
+  {
+    "id": 14,
+    "type": "true_false",
+    "question": "Amazon DynamoDB is a NoSQL database service.",
+    "answer": "True"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "question": "Which AWS service is used to manage DNS?",
+    "options": ["CloudFront", "Route 53", "VPC", "IAM"],
+    "answer": "Route 53"
+  }
+]
+
+}

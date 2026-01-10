@@ -1,0 +1,112 @@
+  {
+
+  "courseTitle": "Course2",
+  "courseSubject": "Data Science with Python",
+  "totalQuestions": 15,
+  "totalMarks": 30,
+  "duration": 15,
+  "pointsPerQuestion": 2,
+  "questions": 
+   [
+  {
+    "id": 1,
+    "type": "mcq",
+    "question": "Which Python library is mainly used for data manipulation and analysis?",
+    "options": ["NumPy", "Pandas", "Matplotlib", "Scikit-learn"],
+    "answer": "Pandas"
+  },
+  {
+    "id": 2,
+    "type": "true_false",
+    "question": "Python is widely used in data science because of its rich ecosystem of libraries.",
+    "answer": "True"
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "question": "Which library is commonly used for numerical computations in Python?",
+    "options": ["Pandas", "NumPy", "Seaborn", "TensorFlow"],
+    "answer": "NumPy"
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "question": "Which Python library is used for data visualization?",
+    "options": ["Scikit-learn", "Pandas", "Matplotlib", "SciPy"],
+    "answer": "Matplotlib"
+  },
+  {
+    "id": 5,
+    "type": "true_false",
+    "question": "A DataFrame is a two-dimensional data structure in Pandas.",
+    "answer": "True"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "question": "Which function is used to read a CSV file in Pandas?",
+    "options": ["read_csv()", "load_csv()", "import_csv()", "open_csv()"],
+    "answer": "read_csv()"
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "question": "Which Python library is commonly used for machine learning?",
+    "options": ["Matplotlib", "NumPy", "Scikit-learn", "BeautifulSoup"],
+    "answer": "Scikit-learn"
+  },
+  {
+    "id": 8,
+    "type": "true_false",
+    "question": "Missing values in datasets can negatively impact model performance.",
+    "answer": "True"
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "question": "Which method is used to get summary statistics of a DataFrame?",
+    "options": ["info()", "describe()", "head()", "shape()"],
+    "answer": "describe()"
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "question": "Which plot is best for understanding data distribution?",
+    "options": ["Line Plot", "Histogram", "Pie Chart", "Bar Chart"],
+    "answer": "Histogram"
+  },
+  {
+    "id": 11,
+    "type": "true_false",
+    "question": "Seaborn is built on top of Matplotlib.",
+    "answer": "True"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "question": "Which Python library is used for web scraping?",
+    "options": ["Flask", "BeautifulSoup", "TensorFlow", "Pandas"],
+    "answer": "BeautifulSoup"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "question": "Which technique is used to handle missing values?",
+    "options": ["Normalization", "Imputation", "Encoding", "Scaling"],
+    "answer": "Imputation"
+  },
+  {
+    "id": 14,
+    "type": "true_false",
+    "question": "Data visualization helps in identifying patterns and trends in data.",
+    "answer": "True"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "question": "Which Python tool is commonly used for interactive data analysis?",
+    "options": ["PyCharm", "Jupyter Notebook", "VS Code", "Notepad"],
+    "answer": "Jupyter Notebook"
+  }
+]
+  }

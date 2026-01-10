@@ -1,0 +1,122 @@
+{
+ "courseTitle": "Course4",
+  "courseSubject": "Data Analysis with Excel and Power BI",
+  "totalQuestions": 15,
+  "totalMarks": 30,
+  "duration": 15,
+  "pointsPerQuestion": 2,
+  "questions": [
+  {
+    "id": 1,
+    "type": "mcq",
+    "question": "Which Excel feature is used to summarize and analyze large datasets?",
+    "options": ["Charts", "Pivot Table", "Macros", "Data Validation"],
+    "answer": "Pivot Table"
+  },
+  {
+    "id": 2,
+    "type": "true_false",
+    "question": "Power BI can import data from Excel, SQL Server, and online sources.",
+    "answer": "True"
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "question": "Which Excel function is used to look up values vertically?",
+    "options": ["HLOOKUP", "MATCH", "VLOOKUP", "INDEX"],
+    "answer": "VLOOKUP"
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "question": "What is the main purpose of Power Query?",
+    "options": [
+      "Create dashboards",
+      "Write DAX formulas",
+      "Clean and transform data",
+      "Design visuals"
+    ],
+    "answer": "Clean and transform data"
+  },
+  {
+    "id": 5,
+    "type": "true_false",
+    "question": "Slicers allow interactive filtering in Excel and Power BI reports.",
+    "answer": "True"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "question": "Which Power BI visual is best for showing trends over time?",
+    "options": ["Pie Chart", "Line Chart", "Table", "Map"],
+    "answer": "Line Chart"
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "question": "Which Excel feature highlights data based on rules?",
+    "options": ["Sorting", "Filtering", "Conditional Formatting", "Flash Fill"],
+    "answer": "Conditional Formatting"
+  },
+  {
+    "id": 8,
+    "type": "true_false",
+    "question": "Power BI dashboards can be published and shared online.",
+    "answer": "True"
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "question": "Which Excel chart is best for comparing categories?",
+    "options": ["Line Chart", "Bar Chart", "Scatter Plot", "Area Chart"],
+    "answer": "Bar Chart"
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "question": "What does DAX stand for in Power BI?",
+    "options": [
+      "Data Analysis Expressions",
+      "Dynamic Axis Extension",
+      "Data Access XML",
+      "Digital Analytics Syntax"
+    ],
+    "answer": "Data Analysis Expressions"
+  },
+  {
+    "id": 11,
+    "type": "true_false",
+    "question": "Power BI requires coding knowledge to create basic dashboards.",
+    "answer": "False"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "question": "Which Excel tool helps remove duplicate records?",
+    "options": ["Find & Replace", "Sort", "Remove Duplicates", "Text to Columns"],
+    "answer": "Remove Duplicates"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "question": "Which Power BI view is used to design reports?",
+    "options": ["Data View", "Model View", "Report View", "Query View"],
+    "answer": "Report View"
+  },
+  {
+    "id": 14,
+    "type": "true_false",
+    "question": "Pivot Tables can be refreshed when source data changes.",
+    "answer": "True"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "question": "Which Power BI visual is best for displaying a single KPI?",
+    "options": ["Table", "Matrix", "Card", "Gauge"],
+    "answer": "Card"
+  }
+]
+
+
+  }

@@ -1,0 +1,115 @@
+{
+  "courseTitle": "Course7",
+  "courseSubject": "Node.js Fundamentals",
+  "totalQuestions": 15,
+  "totalMarks": 30,
+  "duration": 15,
+  "pointsPerQuestion": 2,
+  "questions": [
+  {
+    "id": 1,
+    "type": "mcq",
+    "question": "Node.js is built on which JavaScript engine?",
+    "options": ["V8", "SpiderMonkey", "Chakra", "JavaScriptCore"],
+    "answer": "V8"
+  },
+  {
+    "id": 2,
+    "type": "true_false",
+    "question": "Node.js is primarily used for building server-side applications.",
+    "answer": "True"
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "question": "Which Node.js framework is commonly used to build RESTful APIs?",
+    "options": ["Angular", "Vue", "Express.js", "React"],
+    "answer": "Express.js"
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "question": "Which HTTP method is used to create a new resource?",
+    "options": ["GET", "POST", "PUT", "DELETE"],
+    "answer": "POST"
+  },
+  {
+    "id": 5,
+    "type": "true_false",
+    "question": "Middleware in Express.js has access to request and response objects.",
+    "answer": "True"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "question": "Which package manager is most commonly used with Node.js?",
+    "options": ["pip", "npm", "yarn", "composer"],
+    "answer": "npm"
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "question": "Which database is commonly used with Node.js for NoSQL data storage?",
+    "options": ["MySQL", "PostgreSQL", "MongoDB", "Oracle"],
+    "answer": "MongoDB"
+  },
+  {
+    "id": 8,
+    "type": "true_false",
+    "question": "Node.js uses a single-threaded, non-blocking I/O model.",
+    "answer": "True"
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "question": "Which module is used to create an HTTP server in Node.js?",
+    "options": ["fs", "path", "http", "os"],
+    "answer": "http"
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "question": "What does REST stand for?",
+    "options": [
+      "Remote State Transfer",
+      "Representational State Transfer",
+      "Resource State Transfer",
+      "Request State Transfer"
+    ],
+    "answer": "Representational State Transfer"
+  },
+  {
+    "id": 11,
+    "type": "true_false",
+    "question": "JWT is commonly used for authentication in Node.js applications.",
+    "answer": "True"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "question": "Which HTTP status code indicates a successful request?",
+    "options": ["200", "400", "401", "500"],
+    "answer": "200"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "question": "Which Node.js module is used to work with the file system?",
+    "options": ["http", "fs", "url", "events"],
+    "answer": "fs"
+  },
+  {
+    "id": 14,
+    "type": "true_false",
+    "question": "Environment variables are commonly used to store sensitive configuration data.",
+    "answer": "True"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "question": "Which tool is commonly used to deploy Node.js applications?",
+    "options": ["Docker", "Photoshop", "Excel", "Notepad"],
+    "answer": "Docker"
+  }
+]
+}

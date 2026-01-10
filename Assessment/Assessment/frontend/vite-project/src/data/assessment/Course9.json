@@ -1,0 +1,130 @@
+{
+  "courseTitle": "Course9",
+  "courseSubject": "Digital Marketing Masterclass",
+  "totalQuestions": 15,
+  "totalMarks": 30,
+  "duration": 15,
+  "pointsPerQuestion": 2,
+  "questions": [
+  {
+    "id": 1,
+    "type": "mcq",
+    "question": "What is digital marketing?",
+    "options": [
+      "Marketing using printed brochures",
+      "Marketing using digital channels",
+      "Door-to-door marketing",
+      "Television advertising"
+    ],
+    "answer": "Marketing using digital channels"
+  },
+  {
+    "id": 2,
+    "type": "true_false",
+    "question": "SEO stands for Search Engine Optimization.",
+    "answer": "True"
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "question": "Which factor helps improve website ranking in search engines?",
+    "options": [
+      "High-quality content",
+      "Random keywords",
+      "Flash animations",
+      "Hidden text"
+    ],
+    "answer": "High-quality content"
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "question": "Which platform is commonly used for social media marketing?",
+    "options": ["LinkedIn", "Google Docs", "MS Excel", "Zoom"],
+    "answer": "LinkedIn"
+  },
+  {
+    "id": 5,
+    "type": "true_false",
+    "question": "Email marketing is useful for customer retention.",
+    "answer": "True"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "question": "What does PPC stand for?",
+    "options": [
+      "Pay Per Click",
+      "Price Per Customer",
+      "Post Paid Campaign",
+      "Public Promotion Cost"
+    ],
+    "answer": "Pay Per Click"
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "question": "Which tool is commonly used for website traffic analysis?",
+    "options": ["Google Analytics", "Photoshop", "Canva", "Figma"],
+    "answer": "Google Analytics"
+  },
+  {
+    "id": 8,
+    "type": "true_false",
+    "question": "Social media marketing helps increase brand awareness.",
+    "answer": "True"
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "question": "Which SEO technique focuses on optimizing website content?",
+    "options": ["Off-page SEO", "On-page SEO", "Technical SEO", "Local SEO"],
+    "answer": "On-page SEO"
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "question": "What is a CTA in digital marketing?",
+    "options": [
+      "Call To Action",
+      "Click To Access",
+      "Content Tracking Area",
+      "Customer Traffic Analysis"
+    ],
+    "answer": "Call To Action"
+  },
+  {
+    "id": 11,
+    "type": "true_false",
+    "question": "Higher website traffic always guarantees higher sales.",
+    "answer": "False"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "question": "Which email marketing metric measures user engagement?",
+    "options": ["Open Rate", "Bounce Rate", "Unsubscribe Rate", "Spam Rate"],
+    "answer": "Open Rate"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "question": "Which social media platform is best for visual content marketing?",
+    "options": ["Twitter", "Instagram", "LinkedIn", "Reddit"],
+    "answer": "Instagram"
+  },
+  {
+    "id": 14,
+    "type": "true_false",
+    "question": "Content marketing focuses on providing value to the audience.",
+    "answer": "True"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "question": "Which SEO practice is considered unethical?",
+    "options": ["Keyword research", "Quality backlinks", "Keyword stuffing", "Mobile optimization"],
+    "answer": "Keyword stuffing"
+  }
+]
+}

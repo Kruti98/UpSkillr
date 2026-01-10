@@ -1,0 +1,130 @@
+    {
+  "courseTitle": "Course1",
+  "courseSubject": "Web Development Fundamentals",
+  "totalQuestions": 15,
+  "totalMarks": 30,
+  "duration": 15,
+  "pointsPerQuestion": 2,
+  "questions": [
+    {
+      "id": 1,
+      "type": "true-false",
+      "difficulty": "easy",
+      "question": "HTML stands for HyperText Markup Language.",
+      "options": ["True", "False"],
+      "correctAnswer": "True"
+    },
+    {
+      "id": 2,
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "Which HTML tag is used to create a hyperlink?",
+      "options": ["<link>", "<a>", "<href>", "<url>"],
+      "correctAnswer": "<a>"
+    },
+    {
+      "id": 3,
+      "type": "true-false",
+      "difficulty": "easy",
+      "question": "CSS is used to add behavior and interactivity to web pages.",
+      "options": ["True", "False"],
+      "correctAnswer": "False"
+    },
+    {
+      "id": 4,
+      "type": "mcq",
+      "difficulty": "easy",
+      "question": "What does CSS stand for?",
+      "options": ["Computer Style Sheets", "Cascading Style Sheets", "Creative Style Sheets", "Colorful Style Sheets"],
+      "correctAnswer": "Cascading Style Sheets"
+    },
+    {
+      "id": 5,
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Which CSS property is used to change the text color of an element?",
+      "options": ["text-color", "font-color", "color", "text-style"],
+      "correctAnswer": "color"
+    },
+    {
+      "id": 6,
+      "type": "true-false",
+      "difficulty": "medium",
+      "question": "JavaScript is the same as Java programming language.",
+      "options": ["True", "False"],
+      "correctAnswer": "False"
+    },
+    {
+      "id": 7,
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "Which method is used to select an element by its ID in JavaScript?",
+      "options": ["getElementById()", "getElementByClass()", "querySelector()", "selectElement()"],
+      "correctAnswer": "getElementById()"
+    },
+    {
+      "id": 8,
+      "type": "mcq",
+      "difficulty": "medium",
+      "question": "What is the correct HTML tag for the largest heading?",
+      "options": ["<heading>", "<h6>", "<h1>", "<head>"],
+      "correctAnswer": "<h1>"
+    },
+    {
+      "id": 9,
+      "type": "true-false",
+      "difficulty": "medium",
+      "question": "The <div> tag is an inline element in HTML.",
+      "options": ["True", "False"],
+      "correctAnswer": "False"
+    },
+    {
+      "id": 10,
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Which CSS property is used to create flexible layouts in modern web design?",
+      "options": ["display: block", "display: flexbox", "display: flex", "layout: flexible"],
+      "correctAnswer": "display: flex"
+    },
+    {
+      "id": 11,
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "What is the purpose of the 'async' attribute in a <script> tag?",
+      "options": ["To load the script synchronously", "To load the script asynchronously without blocking page rendering", "To delay script execution", "To compress the script file"],
+      "correctAnswer": "To load the script asynchronously without blocking page rendering"
+    },
+    {
+      "id": 12,
+      "type": "true-false",
+      "difficulty": "hard",
+      "question": "The box-sizing: border-box property includes padding and border in the element's total width and height.",
+      "options": ["True", "False"],
+      "correctAnswer": "True"
+    },
+    {
+      "id": 13,
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "Which JavaScript method is used to add an event listener to an element?",
+      "options": ["attachEvent()", "addEventListener()", "addListener()", "setEventListener()"],
+      "correctAnswer": "addEventListener()"
+    },
+    {
+      "id": 14,
+      "type": "mcq",
+      "difficulty": "hard",
+      "question": "What is the default position value of an HTML element in CSS?",
+      "options": ["relative", "absolute", "static", "fixed"],
+      "correctAnswer": "static"
+    },
+    {
+      "id": 15,
+      "type": "true-false",
+      "difficulty": "hard",
+      "question": "Local Storage in JavaScript persists data even after the browser is closed.",
+      "options": ["True", "False"],
+      "correctAnswer": "True"
+    }
+  ]
+}

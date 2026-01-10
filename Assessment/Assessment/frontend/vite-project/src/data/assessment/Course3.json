@@ -1,0 +1,120 @@
+{
+    "courseTitle": "Course3",
+  "courseSubject": "Introduction to Data Science and Machine Learning",
+  "totalQuestions": 15,
+  "totalMarks": 30,
+  "duration": 15,
+  "pointsPerQuestion": 2,
+  "questions": [
+  {
+    "id": 1,
+    "type": "mcq",
+    "question": "Which programming language is most commonly used for Data Science and Machine Learning?",
+    "options": ["Java", "Python", "C++", "PHP"],
+    "answer": "Python"
+  },
+  {
+    "id": 2,
+    "type": "true_false",
+    "question": "Supervised learning uses labeled data for training models.",
+    "answer": "True"
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "question": "Which algorithm is used for classification problems?",
+    "options": ["Linear Regression", "Logistic Regression", "K-Means", "Apriori"],
+    "answer": "Logistic Regression"
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "question": "What is the main goal of feature scaling?",
+    "options": [
+      "Increase dataset size",
+      "Improve model performance",
+      "Remove missing values",
+      "Convert text to numbers"
+    ],
+    "answer": "Improve model performance"
+  },
+  {
+    "id": 5,
+    "type": "true_false",
+    "question": "Overfitting occurs when a model performs well on training data but poorly on unseen data.",
+    "answer": "True"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "question": "Which library is commonly used for data manipulation in Python?",
+    "options": ["NumPy", "Pandas", "Matplotlib", "TensorFlow"],
+    "answer": "Pandas"
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "question": "Which evaluation metric is commonly used for classification models?",
+    "options": ["Mean Squared Error", "Accuracy", "RMSE", "R-Squared"],
+    "answer": "Accuracy"
+  },
+  {
+    "id": 8,
+    "type": "true_false",
+    "question": "K-Means clustering is a supervised learning algorithm.",
+    "answer": "False"
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "question": "Which algorithm is best suited for grouping similar data points?",
+    "options": ["Decision Tree", "Linear Regression", "K-Means", "Naive Bayes"],
+    "answer": "K-Means"
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "question": "What does a confusion matrix help evaluate?",
+    "options": [
+      "Regression performance",
+      "Clustering accuracy",
+      "Classification performance",
+      "Feature importance"
+    ],
+    "answer": "Classification performance"
+  },
+  {
+    "id": 11,
+    "type": "true_false",
+    "question": "Deep learning is a subset of machine learning.",
+    "answer": "True"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "question": "Which neural network is mainly used for image recognition?",
+    "options": ["RNN", "CNN", "ANN", "GAN"],
+    "answer": "CNN"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "question": "Which technique is used to reduce the number of features?",
+    "options": ["Normalization", "PCA", "One-Hot Encoding", "Imputation"],
+    "answer": "PCA"
+  },
+  {
+    "id": 14,
+    "type": "true_false",
+    "question": "Model deployment means making an ML model available for real-world use.",
+    "answer": "True"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "question": "Which tool is commonly used to deploy machine learning models?",
+    "options": ["Excel", "Flask", "Photoshop", "Notepad"],
+    "answer": "Flask"
+  }
+]
+}

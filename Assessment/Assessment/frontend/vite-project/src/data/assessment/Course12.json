@@ -1,0 +1,131 @@
+{
+  "courseTitle": "Course12",
+  "courseSubject": "Docker and Kubernetes Mastery",
+  "totalQuestions": 15,
+  "totalMarks": 30,
+  "duration": 15,
+  "pointsPerQuestion": 2,
+  "questions":[
+  {
+    "id": 1,
+    "type": "mcq",
+    "question": "What is Docker primarily used for?",
+    "options": [
+      "Virtual machine management",
+      "Containerizing applications",
+      "Database administration",
+      "Network monitoring"
+    ],
+    "answer": "Containerizing applications"
+  },
+  {
+    "id": 2,
+    "type": "true_false",
+    "question": "Docker containers package an application along with its dependencies.",
+    "answer": "True"
+  },
+  {
+    "id": 3,
+    "type": "mcq",
+    "question": "Which file is used to define instructions for building a Docker image?",
+    "options": ["docker-compose.yml", "Dockerfile", "config.json", "image.yaml"],
+    "answer": "Dockerfile"
+  },
+  {
+    "id": 4,
+    "type": "mcq",
+    "question": "Which Docker command is used to list running containers?",
+    "options": ["docker ps", "docker images", "docker run", "docker build"],
+    "answer": "docker ps"
+  },
+  {
+    "id": 5,
+    "type": "true_false",
+    "question": "Docker images are immutable once created.",
+    "answer": "True"
+  },
+  {
+    "id": 6,
+    "type": "mcq",
+    "question": "What is Kubernetes mainly used for?",
+    "options": [
+      "Writing application code",
+      "Container orchestration",
+      "Database backups",
+      "UI design"
+    ],
+    "answer": "Container orchestration"
+  },
+  {
+    "id": 7,
+    "type": "mcq",
+    "question": "What is the smallest deployable unit in Kubernetes?",
+    "options": ["Container", "Pod", "Node", "Service"],
+    "answer": "Pod"
+  },
+  {
+    "id": 8,
+    "type": "true_false",
+    "question": "Kubernetes can automatically scale applications based on demand.",
+    "answer": "True"
+  },
+  {
+    "id": 9,
+    "type": "mcq",
+    "question": "Which Kubernetes component manages external access to services?",
+    "options": ["Ingress", "Scheduler", "Controller Manager", "etcd"],
+    "answer": "Ingress"
+  },
+  {
+    "id": 10,
+    "type": "mcq",
+    "question": "Which command is used to deploy resources in Kubernetes?",
+    "options": [
+      "kubectl deploy",
+      "kubectl apply",
+      "kubectl run",
+      "kubectl start"
+    ],
+    "answer": "kubectl apply"
+  },
+  {
+    "id": 11,
+    "type": "true_false",
+    "question": "Kubernetes supports rolling updates for applications.",
+    "answer": "True"
+  },
+  {
+    "id": 12,
+    "type": "mcq",
+    "question": "Which Kubernetes object is used to expose a Pod internally or externally?",
+    "options": ["Deployment", "Service", "ConfigMap", "Secret"],
+    "answer": "Service"
+  },
+  {
+    "id": 13,
+    "type": "mcq",
+    "question": "Which Docker tool is used to define and run multi-container applications?",
+    "options": ["Docker Swarm", "Docker Compose", "Kubernetes", "Helm"],
+    "answer": "Docker Compose"
+  },
+  {
+    "id": 14,
+    "type": "true_false",
+    "question": "etcd is a distributed key-value store used by Kubernetes.",
+    "answer": "True"
+  },
+  {
+    "id": 15,
+    "type": "mcq",
+    "question": "Which Kubernetes feature helps ensure high availability?",
+    "options": [
+      "Pods",
+      "ReplicaSets",
+      "Volumes",
+      "Namespaces"
+    ],
+    "answer": "ReplicaSets"
+  }
+]
+ 
+}
